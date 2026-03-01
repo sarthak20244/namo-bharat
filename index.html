@@ -1,0 +1,240 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<title>NAMO BHARAT</title>
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+<style>
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+html, body {
+    height: 100%;
+    overflow: hidden; /* ❌ No vertical scroll */
+    font-family: 'Segoe UI', Arial, sans-serif;
+    background: #f4f8fc;
+}
+
+/* ===== MAIN LAYOUT ===== */
+.wrapper {
+    display: flex;
+    flex-direction: column;
+    height: 100vh;
+}
+
+/* ===== HEADER ===== */
+header {
+    text-align: center;
+    padding: 18px;
+    font-size: 30px;
+    font-weight: bold;
+    color: #0d47a1;
+    background: white;
+    box-shadow: 0 2px 10px rgba(0,0,0,0.05);
+    letter-spacing: 3px;
+    z-index: 2;
+}
+
+/* ===== DASHBOARD ===== */
+.container {
+    flex: 1;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    padding: 20px;
+    position: relative;
+    z-index: 2;
+}
+
+.iframe-wrapper {
+    width: 100%;
+    max-width: 1100px;
+    aspect-ratio: 16/9;
+    border-radius: 14px;
+    overflow: hidden;
+    box-shadow: 0 15px 40px rgba(0,0,0,0.12);
+    background: white;
+}
+
+iframe {
+    width: 100%;
+    height: 100%;
+    border: none;
+}
+
+/* ===== TRACKS ===== */
+.tracks-top,
+.tracks-bottom {
+    position: fixed;
+    width: 100%;
+    height: 6px;
+    background: #444;
+    z-index: 0;
+}
+
+.tracks-top {
+    top: 120px;
+}
+
+.tracks-bottom {
+    bottom: 60px;
+}
+
+.tracks-top::before,
+.tracks-bottom::before {
+    content: '';
+    position: absolute;
+    width: 100%;
+    height: 4px;
+    background: repeating-linear-gradient(
+        to right,
+        #777 0px,
+        #777 20px,
+        transparent 20px,
+        transparent 40px
+    );
+    top: -8px;
+}
+
+/* ===== TRAIN COMMON ===== */
+.train {
+    position: fixed;
+    display: flex;
+    align-items: center;
+    opacity: 0.25;
+    z-index: 0;
+}
+
+/* ===== TRAIN 1 (Right → Left) ===== */
+.train1 {
+    top: 90px;
+    right: -800px;
+    animation: moveLeft 18s linear infinite;
+}
+
+/* ===== TRAIN 2 (Left → Right) ===== */
+.train2 {
+    bottom: 90px;
+    left: -800px;
+    animation: moveRight 20s linear infinite;
+}
+
+@keyframes moveLeft {
+    from { right: -800px; }
+    to { right: 110%; }
+}
+
+@keyframes moveRight {
+    from { left: -800px; }
+    to { left: 110%; }
+}
+
+/* ===== ENGINE ===== */
+.engine {
+    width: 180px;
+    height: 55px;
+    background: linear-gradient(to right, #c62828, #b71c1c);
+    border-radius: 60px 20px 20px 60px;
+    position: relative;
+}
+
+.engine.reverse {
+    border-radius: 20px 60px 60px 20px;
+    background: linear-gradient(to left, #c62828, #b71c1c);
+}
+
+.engine::after {
+    content: '';
+    position: absolute;
+    top: 15px;
+    left: 35px;
+    width: 70px;
+    height: 18px;
+    background: white;
+    border-radius: 8px;
+}
+
+/* ===== COACH ===== */
+.coach {
+    width: 130px;
+    height: 50px;
+    background: linear-gradient(to right, #ffffff, #e0e0e0);
+    margin: 0 6px;
+    border-radius: 12px;
+    border: 1px solid #ddd;
+    position: relative;
+}
+
+.coach::after {
+    content: '';
+    position: absolute;
+    top: 14px;
+    left: 20px;
+    width: 85px;
+    height: 18px;
+    background: #64b5f6;
+    border-radius: 8px;
+}
+
+footer {
+    text-align: center;
+    padding: 10px;
+    font-size: 14px;
+    background: white;
+    color: #555;
+    border-top: 1px solid #eee;
+    z-index: 2;
+}
+</style>
+</head>
+
+<body>
+
+<div class="wrapper">
+
+<header>
+    NAMO BHARAT
+</header>
+
+<!-- Tracks -->
+<div class="tracks-top"></div>
+<div class="tracks-bottom"></div>
+
+<!-- Train 1 (Right → Left, Engine in Front) -->
+<div class="train train1">
+    <div class="coach"></div>
+    <div class="coach"></div>
+    <div class="coach"></div>
+    <div class="engine reverse"></div>
+</div>
+
+<!-- Train 2 (Left → Right, Engine in Front) -->
+<div class="train train2">
+    <div class="engine"></div>
+    <div class="coach"></div>
+    <div class="coach"></div>
+    <div class="coach"></div>
+</div>
+
+<div class="container">
+    <div class="iframe-wrapper">
+        <iframe 
+            title="Namo-Bharat"
+            src="https://app.powerbi.com/view?r=eyJrIjoiNjRiNjFkYmItMzMwNC00MTcyLTk2MTgtYzYwYmMwMzE1OGFiIiwidCI6ImM2ZTU0OWIzLTVmNDUtNDAzMi1hYWU5LWQ0MjQ0ZGM1YjJjNCJ9"
+            allowfullscreen>
+        </iframe>
+    </div>
+</div>
+
+<footer>
+    © 2026 NAMO BHARAT Dashboard
+</footer>
+
+</div>
+
+</body>
+</html>
